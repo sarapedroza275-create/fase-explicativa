@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interface explicativa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        .caja1{
+            background-color: rgb(255, 192, 250);
+            height: 150px;
+        }
+        .caja2{
+            background-color: fuchsia;
+            height: 900px;
+        }
+        .caja3{
+            background-color:  rgb(109, 0, 128);
+            height: 900px;
+        }
+        .caja3 .foto {
+          width: 100%;
+          height: 250px;
+          object-fit: cover;
+          border-radius: 5px;
+}
+        .caja4{
+            background-color: rgb(255, 0, 153);
+            height: 200px;
+        }
+        .btn-primary {
+          background-color: #800080 !important;
+          border-color: #800080 !important;
+
+        }
+        .btn-primary:hover {
+          background-color: #5D005D !important;
+        }
+
+    </style>
+  </head>
+  <style>
+body 
+{
+    font-family: 'Syne', sans-serif !important;
+}
+</style>
+<style>
+
+/* ENCABEZADO RESPONSIVE */
+
+.encabezado {
+    position: relative;
+    width: 100%;
+    min-height: 170px;
+    background-color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px 160px;
+    box-sizing: border-box;
+}
+
+/* LOGO */
+
+.encabezado img {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 140px;
+    max-width: 20%;
+    height: auto;
+}
+
+/* TITULO */
+
+.encabezado h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(22px, 3vw, 42px);
+    font-weight: 700;
+    text-align: center;
+    margin: 0;
+}
+
+/* TABLETAS */
+
+@media screen and (max-width: 768px) {
+
+    .encabezado {
+        min-height: 140px;
+        padding: 20px 110px;
+    }
+
+    .encabezado img {
+        left: 12px;
+        width: 100px;
+    }
+
+}
+
+/* CELULARES */
+
+@media screen and (max-width: 480px) {
+
+    .encabezado {
+        min-height: 120px;
+        padding: 15px 75px;
+    }
+
+    .encabezado img {
+        left: 8px;
+        width: 65px;
+    }
+
+    .encabezado h1 {
+        font-size: clamp(18px, 5vw, 24px);
+    }
+
+}
+
+</style>
+
+  <body>
+   <div class="encabezado">
+    <img src="imagenes/logo sari.png" alt="Logo de Sara">
+    <h1>Sara Pedroza ⭑ Diseñadora grafica</h1>
+</div>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12 caja1">
+                <!-- As a link -->
+<nav class="navbar bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Sari
+  </div>
+</nav> 
+            </div>
+        </div>
+        <div class="row"> 
+            <div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3 col-xxl-3 caja2">
+              <div class="btn-group-vertical" role="group" aria-label="Vertical button group">
+                <button type="button" class="btn btn-primary">Investigación</button>
+                <a href="pdf/brief portafolio.pdf" target="_blank" class="btn btn-primary">
+                  Brief
+
+                </a>
+                <button type="button" class="btn btn-primary">Producto</button>
+                <a href="pdf/Manual de marca personal.pdf" target="_blank" class="btn btn-primary">
+                  Manual de marca
+                </a>
+                <button type="button" class="btn btn-primary">Diseño de personaje</button>
+                <button type="button" class="btn btn-primary">Portafolio Web de diseñador</button>
+                <button type="button" class="btn btn-primary">Bocetos - Sketch</button>
+                <button type="button" class="btn btn-primary">Wireframes</button>
+                <button type="button" class="btn btn-primary">Mockups</button>
+                <button type="button" class="btn btn-primary">Prototipo</button>
+                <button type="button" class="btn btn-primary">Diseño de personaje</button>
+                <button type="button" class="btn btn-primary">Portafolio</button> 
+              </div>
+            </div>
+            <div class="col-9 col-sm-9 col-md-9 col-lg-9 col-xl-9 col-xxl-9 caja3">
+              <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+                <div class="col">
+        <img src="imagenes/WhatsApp Image 2026-10-27 at 9.15.07 AM (1).jpeg" class="img-fluid foto" alt="Fotografía 1">
+    </div>
+    <div class="col">
+        <img src="imagenes/WhatsApp Image 2026-10-27 at 9.15.07 AM (2).jpeg" class="img-fluid foto" alt="Fotografía 2">
+    </div>
+
+    <div class="col">
+        <img src="imagenes/WhatsApp Image 2026-10-27 at 9.15.07 AM (3).jpeg" class="img-fluid foto" alt="Fotografía 3">
+    </div>
+    
+    <div class="col">
+        <img src="imagenes/WhatsApp Image 2026-10-27 at 9.15.07 AM.jpeg" class="img-fluid foto" alt="Fotografía 3">
+    </div>
+</div>
+        </div>
+    </div> 
+    <div class="row">
+                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12 caja4">
+              
+                </div>
+            </div>
+            
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
