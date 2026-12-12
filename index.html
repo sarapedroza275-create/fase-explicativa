@@ -1,196 +1,808 @@
+
 <!doctype html>
 <html lang="es">
-  <head>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Interface explicativa</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <style>
-        .caja1{
-            background-color: rgb(255, 192, 250);
-            height: 150px;
+
+        * {
+            box-sizing: border-box;
         }
-        .caja2{
-            background-color: fuchsia;
-            height: 900px;
+
+        html {
+            scroll-behavior: smooth;
         }
-        .caja3{
-            background-color:  rgb(109, 0, 128);
-            height: 900px;
+
+        body {
+            font-family: 'Syne', sans-serif;
+            margin: 0;
+            background-color: #e100ff;
         }
-        .caja3 .foto {
-          width: 100%;
-          height: 250px;
-          object-fit: cover;
-          border-radius: 5px;
-}
-        .caja4{
-            background-color: rgb(255, 0, 153);
-            height: 200px;
+
+        /* ENCABEZADO */
+
+        .encabezado {
+            position: relative;
+            width: 100%;
+            min-height: 170px;
+            background-color: #e100ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 160px;
         }
-        .btn-primary {
-          background-color: #800080 !important;
-          border-color: #800080 !important;
+
+        .encabezado .logo {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 200px;
+            max-width: 20%;
+            height: auto;
+        }
+
+        .encabezado .muneca {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 200px;
+            max-width: 15%;
+            height: auto;
+        }
+
+        .encabezado h1 {
+            font-size: clamp(22px, 3vw, 42px);
+            font-weight: 700;
+            text-align: center;
+            margin: 0;
+        }
+
+        /* BARRA SUPERIOR */
+
+        .caja1 {
+            background-color: #e100ff;
+            padding: 0;
+        }
+
+        .navbar {
+            margin: 12px;
+        }
+
+        /* FONDO DE LAS COLUMNAS */
+
+        .contenido-principal {
+            background-color: #ff00ea;
+            min-height: 900px;
+            margin: 0;
+        }
+
+        .caja2 {
+            background-color: #ffc0fa;
+            padding: 15px;
+        }
+
+        .caja3 {
+            background-color: #ffc0fa;
+            padding: 15px;
+        }
+
+        /* MENU LATERAL */
+
+        .menu-lateral {
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .menu-lateral .list-group-item {
+            background-color: #d900ff;
+            color: black;
+            text-align: left;
+            padding: 10px 12px;
+            border: 1px solid white;
+            font-size: 16px;
+        }
+
+        .menu-lateral .list-group-item:hover {
+            background-color: #00fff2;
+            color: black;
+        }
+
+        .menu-lateral .list-group-item.active {
+            background-color: #800080;
+            color: white;
+            border-color: white;
+        }
+
+        /* VISOR PDF */
+
+        .contenido-pdf {
+            background-color: white;
+            padding: 15px;
+            border-radius: 12px;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(100, 0, 100, 0.12);
+            scroll-margin-top: 15px;
+        }
+
+        /* BARRA DE HERRAMIENTAS */
+
+        .pdf-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 15px;
+            background-color: #00fbff;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .pdf-toolbar button,
+        .pdf-toolbar a {
+            background-color: #9500ff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 9px 13px;
+            text-decoration: none;
+            cursor: pointer;
+            font-family: 'Syne', sans-serif;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .pdf-toolbar button:hover,
+        .pdf-toolbar a:hover {
+            background-color: #b0009b;
+            color: black;
+        }
+
+        .pdf-toolbar button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .pdf-info {
+            font-size: 14px;
+            color: #800080;
+            font-weight: 600;
+        }
+
+        /* PAGINA DEL PDF */
+
+        .pdf-pagina {
+            background-color: #000000;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            overflow: auto;
+            min-height: 800px;
+        }
+
+        #pdf-canvas {
+            display: block;
+            max-width: none;
+            height: auto;
+            margin: 0 auto;
+            background-color: black;
+            box-shadow: 0 3px 12px rgba(255, 255, 255, 0.12);
+        }
+
+        #mensaje-pdf {
+            color: #800080;
+            padding: 40px 10px;
+            font-size: 15px;
+        }
+
+        /* PIE DE PAGINA - CREDITOS */
+
+        .pie-pagina {
+            background-color: #bd00ad;
+            color: white;
+            width: 100%;
+            padding: 35px 25px 15px;
+            text-align: center;
+        }
+
+        .pie-pagina h2 {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .pie-pagina p {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .pie-pagina h5 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .pie-pagina .imagenes-creditos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .pie-pagina .imagenes-creditos img {
+            width: 140px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #e9a5ff;
+        }
+
+        .pie-pagina hr {
+            border-color: white;
+            opacity: 0.8;
+            margin-top: 20px;
+        }
+
+        .pie-pagina .derechos {
+            text-align: center;
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media screen and (max-width: 768px) {
+
+            .encabezado {
+                min-height: 140px;
+                padding: 20px 110px;
+            }
+
+            .encabezado .logo {
+                left: 12px;
+                width: 90px;
+            }
+
+            .encabezado .muneca {
+                right: 12px;
+                width: 80px;
+            }
 
         }
-        .btn-primary:hover {
-          background-color: #5D005D !important;
+
+        @media screen and (max-width: 480px) {
+
+            .encabezado {
+                min-height: 120px;
+                padding: 15px 60px;
+            }
+
+            .encabezado .logo {
+                left: 8px;
+                width: 48px;
+            }
+
+            .encabezado .muneca {
+                right: 8px;
+                width: 48px;
+            }
+
+            .encabezado h1 {
+                font-size: clamp(14px, 4vw, 20px);
+            }
+
+            .pdf-toolbar {
+                gap: 6px;
+                padding: 10px;
+            }
+
+            .pdf-toolbar button,
+            .pdf-toolbar a {
+                padding: 8px 9px;
+                font-size: 12px;
+            }
+
+            .pdf-pagina {
+                padding: 8px;
+            }
+
+        }
+
+        @media screen and (max-width: 576px) {
+
+            .pie-pagina {
+                padding: 25px 15px;
+            }
+
+            .pie-pagina .imagenes-creditos img {
+                width: 85px;
+                height: 75px;
+            }
+
         }
 
     </style>
-  </head>
-  <style>
-body 
-{
-    font-family: 'Syne', sans-serif !important;
-}
-</style>
-<style>
+</head>
 
-/* ENCABEZADO RESPONSIVE */
+<body>
 
-.encabezado {
-    position: relative;
-    width: 100%;
-    min-height: 170px;
-    background-color: white;
+    <!-- ENCABEZADO -->
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    <div class="encabezado">
 
-    padding: 25px 160px;
-    box-sizing: border-box;
-}
+        <img src="imagenes/logo pg web (1)................png"
+             class="logo" alt="Logo de Sara">
 
-/* LOGO */
+        <img src="imagenes/muñequita.png"
+             class="muneca" alt="Personaje de Sara">
 
-.encabezado img {
-    position: absolute;
-    left: 20px;
-    top: 50%;
-    transform: translateY(-50%);
+        <h1>Sara Pedroza ⭑ Diseñadora gráfica</h1>
 
-    width: 140px;
-    max-width: 20%;
-    height: auto;
-}
+    </div>
 
-/* TITULO */
 
-.encabezado h1 {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(22px, 3vw, 42px);
-    font-weight: 700;
-    text-align: center;
-    margin: 0;
-}
+    <div class="container-fluid p-0">
 
-/* TABLETAS */
+        <!-- BARRA SUPERIOR -->
 
-@media screen and (max-width: 768px) {
+        <div class="row g-0">
 
-    .encabezado {
-        min-height: 140px;
-        padding: 20px 110px;
-    }
+            <div class="col-12 caja1">
 
-    .encabezado img {
-        left: 12px;
-        width: 100px;
-    }
+                <nav class="navbar bg-body-tertiary">
 
-}
+                    <div class="container-fluid">
 
-/* CELULARES */
+                        <a class="navbar-brand" href="#">
+                            Fases de producción - Portafolio
+                        </a>
 
-@media screen and (max-width: 480px) {
+                    </div>
 
-    .encabezado {
-        min-height: 120px;
-        padding: 15px 75px;
-    }
+                </nav>
 
-    .encabezado img {
-        left: 8px;
-        width: 65px;
-    }
-
-    .encabezado h1 {
-        font-size: clamp(18px, 5vw, 24px);
-    }
-
-}
-
-</style>
-
-  <body>
-   <div class="encabezado">
-    <img src="imagenes/logo sari.png" alt="Logo de Sara">
-    <h1>Sara Pedroza ⭑ Diseñadora grafica</h1>
-</div>
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12 caja1">
-                <!-- As a link -->
-<nav class="navbar bg-body-tertiary">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#">Sari
-  </div>
-</nav> 
             </div>
-        </div>
-        <div class="row"> 
-            <div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3 col-xxl-3 caja2">
-              <div class="btn-group-vertical" role="group" aria-label="Vertical button group">
-                <button type="button" class="btn btn-primary">Investigación</button>
-                <a href="pdf/brief portafolio.pdf" target="_blank" class="btn btn-primary">
-                  Brief
 
-                </a>
-                <button type="button" class="btn btn-primary">Producto</button>
-                <a href="pdf/Manual de marca personal.pdf" target="_blank" class="btn btn-primary">
-                  Manual de marca
-                </a>
-                <button type="button" class="btn btn-primary">Diseño de personaje</button>
-                <button type="button" class="btn btn-primary">Portafolio Web de diseñador</button>
-                <button type="button" class="btn btn-primary">Bocetos - Sketch</button>
-                <button type="button" class="btn btn-primary">Wireframes</button>
-                <button type="button" class="btn btn-primary">Mockups</button>
-                <button type="button" class="btn btn-primary">Prototipo</button>
-                <button type="button" class="btn btn-primary">Diseño de personaje</button>
-                <button type="button" class="btn btn-primary">Portafolio</button> 
-              </div>
-            </div>
-            <div class="col-9 col-sm-9 col-md-9 col-lg-9 col-xl-9 col-xxl-9 caja3">
-              <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
-                <div class="col">
-        <img src="imagenes/WhatsApp Image 2026-10-27 at 9.15.07 AM (1).jpeg" class="img-fluid foto" alt="Fotografía 1">
-    </div>
-    <div class="col">
-        <img src="imagenes/WhatsApp Image 2026-10-27 at 9.15.07 AM (2).jpeg" class="img-fluid foto" alt="Fotografía 2">
-    </div>
-
-    <div class="col">
-        <img src="imagenes/WhatsApp Image 2026-10-27 at 9.15.07 AM (3).jpeg" class="img-fluid foto" alt="Fotografía 3">
-    </div>
-    
-    <div class="col">
-        <img src="imagenes/WhatsApp Image 2026-10-27 at 9.15.07 AM.jpeg" class="img-fluid foto" alt="Fotografía 3">
-    </div>
-</div>
         </div>
-    </div> 
-    <div class="row">
-                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12 caja4">
-              
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <div class="row g-0 contenido-principal">
+
+            <!-- COLUMNA IZQUIERDA -->
+
+            <div class="col-12 col-md-3 caja2">
+
+                <div class="list-group menu-lateral">
+
+                    <a href="pdf/5 diseñadores .pdf"
+                       class="list-group-item list-group-item-action active">
+                        Investigación
+                    </a>
+
+                    <a href="pdf/brief portafolio.pdf"
+                       class="list-group-item list-group-item-action">
+                        Brief
+                    </a>
+
+                    <a href="pdf/Concepto creativo.pdf"
+                       class="list-group-item list-group-item-action">
+                        Creación de concepto
+                    </a>
+
+                    <a href="pdf/bocetos scketch.pdf"
+                       class="list-group-item list-group-item-action">
+                        Bocetos - Sketch
+                    </a>
+
+                    <a href="pdf/logo pg web (1) copia.pdf"
+                       class="list-group-item list-group-item-action">
+                        Wireframes
+                    </a>
+
+                    <a href="pdf/mockups.pdf"
+                       class="list-group-item list-group-item-action">
+                        Mockups
+                    </a>
+
+                    <a href="pdf/Manual de marca persona2l.pdf"
+                       class="list-group-item list-group-item-action">
+                        Manual de marca
+                    </a>
+
+                    <a href="pdf/waifraime.pdf"
+                       class="list-group-item list-group-item-action">
+                        Diseño de personaje
+                    </a>
+
+                    <a href="pdf/portafolio.pdf"
+                       class="list-group-item list-group-item-action">
+                        Portafolio
+                    </a>
+
                 </div>
+
             </div>
-            
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-  </body>
+
+
+            <!-- COLUMNA DERECHA -->
+
+            <div class="col-12 col-md-9 caja3">
+
+                <div class="contenido-pdf" id="visor-pdf-contenedor">
+
+                    <!-- BARRA DE HERRAMIENTAS -->
+
+                    <div class="pdf-toolbar">
+
+                        <button type="button" id="anterior" disabled>
+                            ❮
+                        </button>
+
+                        <span class="pdf-info">
+                            Página <span id="pagina-actual">1</span>
+                            / <span id="total-paginas">1</span>
+                        </span>
+
+                        <button type="button" id="siguiente" disabled>
+                            ❯
+                        </button>
+
+                        <button type="button" id="menos">
+                            −
+                        </button>
+
+                        <button type="button" id="mas">
+                            +
+                        </button>
+
+                        <a id="descargar-pdf" href="#" download>
+                            ↓ Descargar
+                        </a>
+
+                    </div>
+
+
+                    <!-- DOCUMENTO -->
+
+                    <div class="pdf-pagina">
+
+                        <p id="mensaje-pdf">Cargando documento...</p>
+
+                        <canvas id="pdf-canvas"></canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PIE DE PAGINA: CREDITOS Y CREACION -->
+
+        <footer class="pie-pagina">
+
+            <h2>SARI ✰</h2>
+
+            <p>Diseño gráfico</p>
+
+            <p>Sara Pedroza | Diseñadora gráfica</p>
+
+            <p>Correo: sarapedroza275@gmail.com</p>
+
+            <h5>Créditos y creación</h5>
+
+            <div class="imagenes-creditos">
+
+                <img src="imagenes/WhatsApp Image 2026-10-27 at 9.15.07 AM (1).jpeg"
+                     alt="Proyecto gráfico 1">
+
+                <img src="imagenes/WhatsApp Image 2026-10-27 at 9.15.07 AM (2).jpeg"
+                     alt="Proyecto gráfico 2">
+
+                <img src="imagenes/WhatsApp Image 2026-10-27 at 9.15.07 AM (3).jpeg"
+                     alt="Proyecto gráfico 3">
+
+                <img src="imagenes/WhatsApp Image 2026-10-27 at 9.15.07 AM.jpeg"
+                     alt="Proyecto gráfico 4">
+
+            </div>
+
+            <hr>
+
+            <p class="derechos">
+                © 2026 SARI - Todos los derechos reservados.
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- LIBRERIA PDF.JS -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+
+    <!-- FUNCIONES DEL VISOR -->
+
+    <script>
+
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+        let documentoPDF = null;
+        let paginaActual = 1;
+        let escala = 1;
+        let tareaRender = null;
+        let solicitudCarga = 0;
+
+        const canvas = document.getElementById("pdf-canvas");
+        const contexto = canvas.getContext("2d");
+
+        const botonesPDF = document.querySelectorAll(".menu-lateral a");
+
+        const visorPDF = document.getElementById("visor-pdf-contenedor");
+
+        const botonAnterior = document.getElementById("anterior");
+        const botonSiguiente = document.getElementById("siguiente");
+
+
+        // CARGAR DOCUMENTO
+
+        async function cargarPDF(ruta) {
+
+            const solicitud = ++solicitudCarga;
+
+            try {
+
+                document.getElementById("mensaje-pdf").textContent =
+                    "Cargando documento...";
+
+                canvas.style.display = "none";
+
+                documentoPDF = null;
+
+                const tarea = pdfjsLib.getDocument(encodeURI(ruta));
+
+                const nuevoDocumento = await tarea.promise;
+
+                if (solicitud !== solicitudCarga) return;
+
+                documentoPDF = nuevoDocumento;
+
+                paginaActual = 1;
+                escala = 1;
+
+                document.getElementById("total-paginas").textContent =
+                    documentoPDF.numPages;
+
+                document.getElementById("descargar-pdf").href = ruta;
+
+                document.getElementById("descargar-pdf").setAttribute(
+                    "download",
+                    ruta.split("/").pop()
+                );
+
+                document.getElementById("mensaje-pdf").style.display = "none";
+
+                canvas.style.display = "block";
+
+                await mostrarPagina(paginaActual);
+
+            } catch (error) {
+
+                if (solicitud !== solicitudCarga) return;
+
+                document.getElementById("mensaje-pdf").style.display = "block";
+
+                document.getElementById("mensaje-pdf").textContent =
+                    "No se pudo cargar el PDF. Revisa la ruta del archivo.";
+
+                console.error("Error al cargar PDF:", error);
+
+            }
+
+        }
+
+
+        // MOSTRAR PAGINA
+
+        async function mostrarPagina(numero) {
+
+            if (!documentoPDF) return;
+
+            if (tareaRender) {
+                tareaRender.cancel();
+                tareaRender = null;
+            }
+
+            const documento = documentoPDF;
+
+            try {
+
+                const pagina = await documento.getPage(numero);
+
+                if (documento !== documentoPDF) return;
+
+                const contenedor = document.querySelector(".pdf-pagina");
+
+                const vistaBase = pagina.getViewport({
+                    scale: 1
+                });
+
+                const anchoDisponible = Math.max(
+                    200,
+                    contenedor.clientWidth - 40
+                );
+
+                const escalaAjustada = anchoDisponible / vistaBase.width;
+
+                const vista = pagina.getViewport({
+                    scale: escalaAjustada * escala
+                });
+
+                canvas.width = Math.floor(vista.width);
+                canvas.height = Math.floor(vista.height);
+
+                canvas.style.width = vista.width + "px";
+                canvas.style.height = vista.height + "px";
+
+                tareaRender = pagina.render({
+                    canvasContext: contexto,
+                    viewport: vista
+                });
+
+                await tareaRender.promise;
+
+                if (documento !== documentoPDF) return;
+
+                document.getElementById("pagina-actual").textContent = numero;
+
+                botonAnterior.disabled = numero <= 1;
+
+                botonSiguiente.disabled =
+                    numero >= documentoPDF.numPages;
+
+            } catch (error) {
+
+                if (error.name !== "RenderingCancelledException") {
+                    console.error("Error al mostrar página:", error);
+                }
+
+            }
+
+        }
+
+
+        // PAGINA ANTERIOR
+
+        botonAnterior.addEventListener("click", function() {
+
+            if (paginaActual > 1) {
+
+                paginaActual--;
+
+                mostrarPagina(paginaActual);
+
+            }
+
+        });
+
+
+        // PAGINA SIGUIENTE
+
+        botonSiguiente.addEventListener("click", function() {
+
+            if (documentoPDF && paginaActual < documentoPDF.numPages) {
+
+                paginaActual++;
+
+                mostrarPagina(paginaActual);
+
+            }
+
+        });
+
+
+        // AUMENTAR ZOOM
+
+        document.getElementById("mas").addEventListener("click", function() {
+
+            escala = Math.min(escala + 0.2, 3);
+
+            mostrarPagina(paginaActual);
+
+        });
+
+
+        // DISMINUIR ZOOM
+
+        document.getElementById("menos").addEventListener("click", function() {
+
+            escala = Math.max(escala - 0.2, 0.4);
+
+            mostrarPagina(paginaActual);
+
+        });
+
+
+        // SELECCIONAR PDF DESDE EL MENU
+
+        botonesPDF.forEach(function(boton) {
+
+            boton.addEventListener("click", function(event) {
+
+                event.preventDefault();
+
+                botonesPDF.forEach(function(elemento) {
+                    elemento.classList.remove("active");
+                });
+
+                boton.classList.add("active");
+
+                const ruta = boton.getAttribute("href");
+
+                cargarPDF(ruta);
+
+                visorPDF.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            });
+
+        });
+
+
+        // CARGAR PRIMER DOCUMENTO
+
+        cargarPDF("pdf/5 diseñadores .pdf");
+
+
+        // AJUSTAR AL CAMBIAR EL TAMAÑO DE PANTALLA
+
+        let temporizadorResize;
+
+        window.addEventListener("resize", function() {
+
+            clearTimeout(temporizadorResize);
+
+            temporizadorResize = setTimeout(function() {
+
+                if (documentoPDF) {
+                    mostrarPagina(paginaActual);
+                }
+
+            }, 200);
+
+        });
+
+    </script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
 </html>
