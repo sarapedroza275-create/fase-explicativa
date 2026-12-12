@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Interface explicativa</title>
+    <title>Portafolio - Sara Pedroza</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,7 +82,7 @@
             margin: 12px;
         }
 
-        /* FONDO DE LAS COLUMNAS */
+        /* CONTENIDO PRINCIPAL */
 
         .contenido-principal {
             background-color: #ff00ea;
@@ -186,7 +186,7 @@
         /* PAGINA DEL PDF */
 
         .pdf-pagina {
-            background-color: #000000;
+            background-color: #000;
             padding: 20px;
             border-radius: 8px;
             text-align: center;
@@ -199,7 +199,7 @@
             max-width: none;
             height: auto;
             margin: 0 auto;
-            background-color: black;
+            background-color: white;
             box-shadow: 0 3px 12px rgba(255, 255, 255, 0.12);
         }
 
@@ -209,7 +209,7 @@
             font-size: 15px;
         }
 
-        /* PIE DE PAGINA - CREDITOS */
+        /* PIE DE PAGINA */
 
         .pie-pagina {
             background-color: #bd00ad;
@@ -253,6 +253,11 @@
             object-fit: cover;
             border-radius: 10px;
             border: 2px solid #e9a5ff;
+            transition: transform 0.3s;
+        }
+
+        .pie-pagina .imagenes-creditos img:hover {
+            transform: scale(1.08);
         }
 
         .pie-pagina hr {
@@ -284,6 +289,10 @@
             .encabezado .muneca {
                 right: 12px;
                 width: 80px;
+            }
+
+            .contenido-principal {
+                min-height: auto;
             }
 
         }
@@ -322,6 +331,7 @@
 
             .pdf-pagina {
                 padding: 8px;
+                min-height: 500px;
             }
 
         }
@@ -388,7 +398,7 @@
 
         <div class="row g-0 contenido-principal">
 
-            <!-- COLUMNA IZQUIERDA -->
+            <!-- MENU LATERAL -->
 
             <div class="col-12 col-md-3 caja2">
 
@@ -444,13 +454,11 @@
             </div>
 
 
-            <!-- COLUMNA DERECHA -->
+            <!-- VISOR DE DOCUMENTOS -->
 
             <div class="col-12 col-md-9 caja3">
 
                 <div class="contenido-pdf" id="visor-pdf-contenedor">
-
-                    <!-- BARRA DE HERRAMIENTAS -->
 
                     <div class="pdf-toolbar">
 
@@ -481,9 +489,6 @@
 
                     </div>
 
-
-                    <!-- DOCUMENTO -->
-
                     <div class="pdf-pagina">
 
                         <p id="mensaje-pdf">Cargando documento...</p>
@@ -499,7 +504,7 @@
         </div>
 
 
-        <!-- PIE DE PAGINA: CREDITOS Y CREACION -->
+        <!-- CREDITOS Y CREACION -->
 
         <footer class="pie-pagina">
 
@@ -577,6 +582,13 @@
 
             try {
 
+                if (tareaRender) {
+                    tareaRender.cancel();
+                    tareaRender = null;
+                }
+
+                document.getElementById("mensaje-pdf").style.display = "block";
+
                 document.getElementById("mensaje-pdf").textContent =
                     "Cargando documento...";
 
@@ -627,7 +639,7 @@
         }
 
 
-        // MOSTRAR PAGINA
+        // MOSTRAR PAGINA CON MAYOR CALIDAD
 
         async function mostrarPagina(numero) {
 
@@ -663,15 +675,28 @@
                     scale: escalaAjustada * escala
                 });
 
-                canvas.width = Math.floor(vista.width);
-                canvas.height = Math.floor(vista.height);
+                // RESOLUCION DE PANTALLA
+
+                const resolucion = window.devicePixelRatio || 1;
+
+                // TAMAÑO REAL DEL CANVAS
+
+                canvas.width = Math.floor(vista.width * resolucion);
+                canvas.height = Math.floor(vista.height * resolucion);
+
+                // TAMAÑO VISUAL
 
                 canvas.style.width = vista.width + "px";
                 canvas.style.height = vista.height + "px";
 
+                // RENDERIZADO DE ALTA CALIDAD
+
                 tareaRender = pagina.render({
                     canvasContext: contexto,
-                    viewport: vista
+                    viewport: vista,
+                    transform: resolucion !== 1
+                        ? [resolucion, 0, 0, resolucion, 0, 0]
+                        : null
                 });
 
                 await tareaRender.promise;
@@ -748,7 +773,7 @@
         });
 
 
-        // SELECCIONAR PDF DESDE EL MENU
+        // SELECCIONAR DOCUMENTOS
 
         botonesPDF.forEach(function(boton) {
 
